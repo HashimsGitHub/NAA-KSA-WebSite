@@ -5,6 +5,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: firebase-production
+  cancel-in-progress: false
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -25,9 +28,11 @@ jobs:
         with:
           credentials_json: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_NUST_ALUMNI_ASSOCIATION }}
       - name: Deploy API and site
-        run: npx --yes firebase-tools@15 deploy --only functions:portalapi,hosting --project nust-alumni-association --non-interactive
+        run: npx --yes firebase-tools@15.39.0 deploy --only functions:portalapi,hosting --project nust-alumni-association --non-interactive
       - name: Verify live endpoints
         run: |
+          site=https://nust-alumni-association.web.app
+          curl -fsS --retry 3 "$site/pages/events.html" -o /dev/null
           for endpoint in health events; do
-            curl -fsS "https://nust-alumni-association.web.app/api/$endpoint" | jq -e '.success == true'
+            curl -fsS --retry 3 "$site/api/$endpoint" | jq -e '.success == true'
           done
