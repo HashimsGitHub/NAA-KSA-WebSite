@@ -6,3 +6,4 @@ bcrypt
 PyJWT
 pandas
 openpyxl
+firebase-functions==0.7.0

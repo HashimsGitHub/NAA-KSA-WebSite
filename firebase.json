@@ -5,6 +5,35 @@
       "firebase.json",
       "**/.*",
       "**/node_modules/**"
+    ],
+    "rewrites": [
+      {
+        "source": "/api/**",
+        "function": {
+          "region": "us-central1",
+          "functionId": "portalapi"
+        }
+      }
     ]
-  }
+  },
+  "functions": [
+    {
+      "source": "api",
+      "codebase": "default",
+      "disallowLegacyRuntimeConfig": true,
+      "ignore": [
+        "venv",
+        ".git",
+        "firebase-debug.log",
+        "firebase-debug.*.log",
+        "*.local",
+        ".venv",
+        "__pycache__",
+        "tests",
+        "local.settings.json",
+        ".env*"
+      ],
+      "runtime": "python313"
+    }
+  ]
 }
